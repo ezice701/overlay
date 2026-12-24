@@ -6,40 +6,40 @@
 <title>iwasleftout</title>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 <style>
-  html, body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: transparent;
-  }
-  body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  html, body { margin:0; width:100%; height:100%; overflow:hidden; background:transparent; }
+  body { display:flex; align-items:center; justify-content:center; }
   .name {
-    font-family: 'Bungee', Impact, sans-serif;
-    font-size: 11vw;              /* make bigger or smaller here */
-    color: #ffffff;               /* text color */
-    white-space: nowrap;
-    text-shadow:
-      -2px -2px 0 #16002e, 2px -2px 0 #16002e,
-      -2px  2px 0 #16002e, 2px  2px 0 #16002e,
-      0 0 12px #a855f7;           /* glow color */
-    animation: glow 2.5s ease-in-out infinite alternate;
+    font-family:'Bungee', Impact, sans-serif;
+    font-size:7vw;
+    line-height:1.3;
+    color:#fff;
+    white-space:nowrap;
+    text-shadow:-2px -2px 0 #16002e, 2px -2px 0 #16002e,
+                -2px 2px 0 #16002e, 2px 2px 0 #16002e, 0 0 20px #a855f7;
   }
-  @keyframes glow {
-    to {
-      text-shadow:
-        -2px -2px 0 #16002e, 2px -2px 0 #16002e,
-        -2px  2px 0 #16002e, 2px  2px 0 #16002e,
-        0 0 28px #22d3ee;
-    }
+  #cursor {
+    display:inline-block; width:.12em; height:.9em; margin-left:.1em;
+    background:#22d3ee; vertical-align:-.08em;
+    animation:blink .8s steps(1) infinite;
   }
+  @keyframes blink { 50% { opacity:0; } }
 </style>
 </head>
 <body>
-  <div class="name">iwasleftout</div>
+  <div class="name"><span id="text"></span><span id="cursor"></span></div>
+<script>
+  const word = "iwasleftout";
+  const text = document.getElementById("text");
+  let i = 0, step = 1;
+  function type() {
+    text.textContent = word.slice(0, i);
+    let wait = step > 0 ? 160 : 80;               // typing / deleting speed
+    if (i === word.length) { step = -1; wait = 3000; }  // stay on full name
+    else if (i === 0) { step = 1; wait = 600; }
+    i += step;
+    setTimeout(type, wait);
+  }
+  type();
+</script>
 </body>
 </html>
